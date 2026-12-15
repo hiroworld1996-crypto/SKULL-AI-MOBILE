@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a090d"><meta name="description" content="SKULL AI — asistente inteligente móvil">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/skull.svg"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css"><title>SKULL AI MOBILE</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+ <button class="icon-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+ <div class="brand"><span class="brand-skull">☠</span><span><b>SKULL <i>AI</i></b><small>MOBILE INTELLIGENCE</small></span></div>
+ <span class="online-dot" id="connectionDot" title="Estado de conexión"></span>
+ <button class="icon-btn" id="newChatBtn" aria-label="Nuevo chat">＋</button>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+ <button class="side-link active" data-view="chat">◈ <span>Conversación</span></button>
+ <button class="side-link" data-view="tools">⌘ <span>Herramientas</span></button>
+ <button class="side-link" data-view="memory">◉ <span>Memoria</span></button>
+ <button class="side-link" data-view="settings">⚙ <span>Ajustes</span></button>
+ <div class="side-caption">HISTORIAL</div><div id="historyList" class="history-list"></div>
+ <div class="sidebar-bottom">SKULL CORE <span>v1.0 MOBILE</span></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<main class="main-area">
+<section class="view active" id="chatView">
+ <div class="chat-toolbar"><div><span class="eyebrow">ASISTENTE PERSONAL</span><h1>¿En qué trabajamos?</h1><p>Programación, análisis, estudio y creación.</p></div><select id="modelSelect" aria-label="Modelo"><option value="gemini-2.5-flash">Gemini 2.5 Flash</option><option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite</option><option value="gemini-2.5-pro">Gemini 2.5 Pro</option></select></div>
+ <div class="welcome" id="welcome"><div class="big-skull">☠</div><h2>SKULL <i>AI</i></h2><p>Tu asistente. Tu espacio. Desde tu celular.</p><div class="suggestions"><button data-prompt="Ayúdame a crear un proyecto Java paso a paso.">⌘ <span>Programar</span></button><button data-prompt="Explícame este tema como un profesor, con ejemplos.">▤ <span>Estudiar</span></button><button data-prompt="Revisa este código, encuentra errores y propón mejoras.">⌕ <span>Analizar código</span></button></div></div>
+ <div class="messages" id="messages" aria-live="polite"></div>
+ <div class="composer-area"><div id="attachmentPreview" class="attachment-preview"></div><div class="composer"><button id="attachBtn" class="attach-btn" title="Adjuntar archivo">＋</button><textarea id="promptInput" rows="1" placeholder="Escribe un mensaje…" enterkeyhint="send"></textarea><button id="voiceBtn" class="voice-btn" title="Dictar por voz">♩</button><button id="sendBtn" class="send-btn" aria-label="Enviar">➤</button></div><div class="composer-foot"><span id="modeLabel">MODO: GENERAL</span><span>ENTER PARA ENVIAR</span></div></div>
+</section>
+<section class="view page-view" id="toolsView"><span class="eyebrow">CENTRO DE CONTROL</span><h1>Herramientas</h1><p class="muted">Funciones disponibles directamente desde el teléfono.</p><div class="tool-grid">
+ <button class="tool-card" data-action="programmer"><strong>⌘</strong><b>Programación</b><small>Java, Python, JavaScript, SQL y más.</small></button>
+ <button class="tool-card" data-action="teacher"><strong>▤</strong><b>Modo profesor</b><small>Explicaciones paso a paso y ejercicios.</small></button>
+ <button class="tool-card" data-action="reviewer"><strong>⌕</strong><b>Revisar código</b><small>Detectar errores y sugerir mejoras.</small></button>
+ <button class="tool-card" data-action="creative"><strong>✧</strong><b>Creatividad</b><small>Ideas, redacción y proyectos.</small></button>
+ <button class="tool-card" data-action="summarize"><strong>▧</strong><b>Resumir archivo</b><small>Adjunta documentos de texto compatibles.</small></button>
+ <button class="tool-card" data-action="web"><strong>◎</strong><b>Consulta web</b><small>Pide información actualizada; requiere conexión y disponibilidad del modelo.</small></button>
+ </div><div class="panel"><h3>ARCHIVOS</h3><p class="muted">Puedes adjuntar TXT, PDF, código, JSON, CSV e imágenes compatibles. Los archivos se procesan para la conversación; no se suben a una carpeta pública.</p><button class="primary" id="toolAttach">＋ Seleccionar archivo</button></div></section>
+<section class="view page-view" id="memoryView"><span class="eyebrow">MEMORIA LOCAL</span><h1>Memoria</h1><p class="muted">Notas guardadas en este dispositivo.</p><div class="panel"><label for="memoryTitle">Título</label><input id="memoryTitle" placeholder="Ej. Mi proyecto de programación"><label for="memoryBody">Contenido</label><textarea id="memoryBody" rows="4" placeholder="Escribe lo que SKULL AI debe tener presente…"></textarea><button class="primary" id="saveMemoryBtn">Guardar memoria</button></div><div id="memoryList" class="memory-list"></div></section>
+<section class="view page-view" id="settingsView"><span class="eyebrow">CONFIGURACIÓN</span><h1>Ajustes</h1><p class="muted">Configura la conexión y el comportamiento.</p>
+ <div class="panel"><h3>CONEXIÓN GEMINI</h3><label for="apiKey">Clave API de Google AI Studio</label><div class="key-row"><input id="apiKey" type="password" placeholder="Pega tu clave API" autocomplete="off"><button class="secondary" id="showKeyBtn">Ver</button></div><p class="hint">La clave se guarda únicamente en el almacenamiento local de este navegador. No la compartas ni uses este dispositivo si otras personas pueden acceder a él.</p><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Obtener una clave en Google AI Studio ↗</a><div class="button-row"><button class="primary" id="saveKeyBtn">Guardar clave</button><button class="secondary" id="testKeyBtn">Probar conexión</button></div><div id="keyStatus" class="status-line"></div></div>
+ <div class="panel"><h3>PERSONALIDAD</h3><label for="modeSelect">Modo de respuesta</label><select id="modeSelect"><option value="general">General</option><option value="programmer">Programador</option><option value="teacher">Profesor</option><option value="reviewer">Revisor de código</option><option value="concise">Breve</option><option value="creative">Creativo</option></select><label for="systemPrompt">Instrucciones adicionales</label><textarea id="systemPrompt" rows="3" placeholder="Preferencias para las respuestas…"></textarea><button class="secondary" id="savePrefsBtn">Guardar preferencias</button></div>
+ <div class="panel"><h3>DATOS DEL DISPOSITIVO</h3><p class="muted">Chats y memoria permanecen en este navegador. Si borras los datos del sitio o cambias de navegador, podrías perderlos.</p><div class="button-row"><button class="secondary" id="exportBtn">Exportar datos</button><button class="danger" id="clearBtn">Borrar datos locales</button></div><div class="status-line" id="appStatus">Aplicación lista.</div></div>
+ <div class="panel"><h3>INSTALAR</h3><p class="muted">Usa «Instalar aplicación» si aparece el aviso, o abre el menú de Chrome y selecciona «Añadir a pantalla de inicio».</p><button class="primary" id="installBtn" disabled>Instalar SKULL AI</button></div>
+</section>
+</main></div>
+<input type="file" id="fileInput" hidden multiple accept=".txt,.md,.java,.py,.js,.ts,.html,.css,.sql,.json,.xml,.csv,.log,.pdf,image/*">
+<div class="toast" id="toast" role="status"></div>
+</div>
+<script src="app.js"></script>
+</body></html>
